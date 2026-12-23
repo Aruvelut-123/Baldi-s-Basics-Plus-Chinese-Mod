@@ -84,13 +84,13 @@ jobs:
       contents: write
     steps:
       - name: Download BBPC artifacts
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: BBPC-release-artifacts
           path: ./release-assets
 
       - name: Download changelog
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: release-changelog
           path: ./release-assets/changelog
