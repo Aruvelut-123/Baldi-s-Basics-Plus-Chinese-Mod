@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "description": "HarmonyX must match the version bundled with the supported BepInEx runtime.",
+      "matchPackageNames": ["HarmonyX"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["nuget"],
+      "groupName": "minor and patch updates",
+      "matchUpdateTypes": ["minor", "patch"]
+    }
+  ]
+}
