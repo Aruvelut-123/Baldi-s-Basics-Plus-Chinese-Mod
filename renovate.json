@@ -8,6 +8,21 @@
       "enabled": false
     },
     {
+      "description": "BepInEx packages are hosted on the BepInEx NuGet feed, not nuget.org.",
+      "matchManagers": ["nuget"],
+      "matchPackageNames": [
+        "BepInEx.Core",
+        "BepInEx.BaseLib",
+        "BepInEx.PluginInfoProps",
+        "BepInEx.Analyzers"
+      ],
+      "registryUrls": [
+        "https://api.nuget.org/v3/index.json",
+        "https://nuget.bepinex.dev/v3/index.json",
+        "https://nuget.samboy.dev/v3/index.json"
+      ]
+    },
+    {
       "matchManagers": ["nuget"],
       "groupName": "minor and patch updates",
       "matchUpdateTypes": ["minor", "patch"]
