@@ -76,8 +76,18 @@ namespace BBPC.Compat
         private static bool PathCombinePrefix(string[] paths, ref string __result)
         {
             if (BBPCTemp.is_eng || _isGettingPath || paths == null || paths.Length < 3) return true;
-            if (_cachedLevelStudioPath == null) return true;
-            if (paths[0] != _cachedLevelStudioPath || paths[1] != "Data" || paths[2] != "UI") return true;
+            if (_cachedLevelStudioPath == null)
+            {
+                API.Logger.Debug($"[DBG] skip: _cachedLevelStudioPath is null | paths={string.Join(" | ", paths)}");
+                return true;
+            }
+            if (paths[0] != _cachedLevelStudioPath || paths[1] != "Data" || paths[2] != "UI")
+            {
+                API.Logger.Debug($"[DBG] skip: no match | paths[0]={paths[0]} | cached={_cachedLevelStudioPath} | paths[1]={paths[1]} | paths[2]={paths[2]}");
+                return true;
+            }
+
+            API.Logger.Debug($"[DBG] HIT: {string.Join(" | ", paths)}");
 
             _isGettingPath = true;
             try
@@ -87,6 +97,7 @@ namespace BBPC.Compat
                 newPaths[1] = "EditorData";
                 for (int i = 2; i < paths.Length; i++) newPaths[i] = paths[i];
                 __result = Path.Combine(newPaths);
+                API.Logger.Debug($"[DBG] -> {__result}");
                 return false;
             }
             catch (Exception ex)

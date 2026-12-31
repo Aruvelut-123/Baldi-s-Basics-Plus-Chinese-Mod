@@ -20,6 +20,11 @@ namespace BBPC.Patches
         }
         private static void Start(global::TextLocalizer textLocalizer)
         {
+            if (textLocalizer == null) return;
+            if (string.IsNullOrEmpty(textLocalizer.key))
+            {
+                return;
+            }
             TMP_Text textBox = Traverse.Create(textLocalizer).Field(nameof(textBox)).GetValue<TMP_Text>();
             if ((!textLocalizer.onlySetIfBlank || textBox.text.Length == 0) && textLocalizer.key != "")
             {
