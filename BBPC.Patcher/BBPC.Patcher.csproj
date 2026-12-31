@@ -1,14 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net35</TargetFramework>
+    <TargetFramework>net462</TargetFramework>
     <AssemblyName>BBPCUpdatePatcher</AssemblyName>
-    <RootNamespace>BBPC.UpdatePatcher</RootNamespace>
-    <Version>1.4.1.9</Version>
+    <RootNamespace>BBPC.Patcher</RootNamespace>
+    <Version>1.4.2.2</Version>
     <LangVersion>latest</LangVersion>
     <RestoreAdditionalProjectSources>
       https://api.nuget.org/v3/index.json;
-      https://nuget.bepinex.dev/v3/index.json;
-      https://nuget.samboy.dev/v3/index.json
+      https://nuget.bepinex.dev/v3/index.json
     </RestoreAdditionalProjectSources>
     <Nullable>enable</Nullable>
     <BaseOutputPath>..\BBPC\Build\</BaseOutputPath>
@@ -21,5 +20,6 @@
     <PackageReference Include="BepInEx.BaseLib" Version="5.4.21" />
     <PackageReference Include="BepInEx.Core" Version="5.4.21" />
     <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+	<PackageReference Include="UnityEngine.Modules" Version="2020.3.49" IncludeAssets="compile" />
   </ItemGroup>
 </Project>
