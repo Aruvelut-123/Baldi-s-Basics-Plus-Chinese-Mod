@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 
-namespace BBPC.UpdatePatcher
+namespace BBPC.Patcher
 {
     /// <summary>
     /// BepInEx preloader patcher that installs a staged BBPC.dll before plugin loading.
@@ -16,6 +16,7 @@ namespace BBPC.UpdatePatcher
     {
         private const string AssemblyFileName = "BBPC.dll";
         private const string PendingSuffix = ".pending";
+        private static string[] expectedHashes = ["2b182e300f3e70c50bb5b059c0ec549fb88670d5"];
 
         public static IEnumerable<string> TargetDLLs
         {
@@ -29,6 +30,7 @@ namespace BBPC.UpdatePatcher
 
         public static void Initialize()
         {
+            VersionCheck.CheckGameVersion(expectedHashes);
             try
             {
                 foreach (string pendingPath in FindPendingUpdates())
@@ -122,9 +124,23 @@ namespace BBPC.UpdatePatcher
             return true;
         }
 
-        private static void Log(string message)
+        public static void Log(string message)
         {
             Console.WriteLine("[BBPCUpdatePatcher] " + message);
+        }
+
+        public static void Warn(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine("[BBPCUpdatePatcher] " + message);
+            Console.ResetColor();
+        }
+
+        public static void Error(string message)
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("[BBPCUpdatePatcher] " + message);
+            Console.ResetColor();
         }
     }
 }
