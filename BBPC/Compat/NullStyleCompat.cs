@@ -32,7 +32,10 @@ namespace BBPC.Compat
             "ResultsTvToggle",
             "LightGlitchToggle",
             "GameCrashToggle",
-            "ExtraFloorsToggle"
+            "ExtraFloorsToggle",
+            "ParryToggle",
+            "CustomProjectilesToggle",
+            "HealthBtn"
         };
 
         private static readonly string[] ToggleKeys =
@@ -43,7 +46,10 @@ namespace BBPC.Compat
             "NULL_DisableResultsTV",
             "NULL_LightGlitch",
             "NULL_GameCrash",
-            "NULL_ExtraFloors"
+            "NULL_ExtraFloors",
+            "NULL_ParryToggle",
+            "NULL_ProjectilesToggle",
+            "NULL_HealthButton"
         };
 
         private static readonly string[] TooltipKeys =
@@ -54,7 +60,10 @@ namespace BBPC.Compat
             "NULL_DisableResultsTV_Tooltip",
             "NULL_LightGlitch_Tooltip",
             "NULL_GameCrash_Tooltip",
-            "NULL_ExtraFloors_Tooltip"
+            "NULL_ExtraFloors_Tooltip",
+            "NULL_ParryToggle_Tooltip",
+            "NULL_ProjectilesToggle_Tooltip",
+            "NULL_HealthButton_Tooltip"
         };
 
         private static readonly string[] DefaultTooltips =
@@ -65,7 +74,10 @@ namespace BBPC.Compat
             "If enabled, the score screen in the elevator will be hidden and the animation skipped.\n<color=#008000ff>Default is true.",
             "If enabled, lights near the boss will flicker.\n<color=#008000ff>Default is false.",
             "If enabled, the game will force close when you are caught by NULL.\n<color=#008000ff>Default is true.",
-            "Adds two extra floors (F4 and F5) before the boss fight.\n<color=#008000ff>Default is false."
+            "Adds two extra floors (F4 and F5) before the boss fight.\n<color=#008000ff>Default is false.",
+            "NULL can deflect BSODA and thrown objects.\nOdds rise from 25% to 75% with floors and notebooks.\n<color=#008000ff>Default is false.",
+            "Uses only images from your Projectiles folder.\nIf none load, standard projectiles are used.\n<color=#008000ff>Default is false.",
+            "Click to type custom health value (1-1000000).\n<color=#008000ff>Default is 10."
         };
 
         public static void Apply(Harmony harmony)

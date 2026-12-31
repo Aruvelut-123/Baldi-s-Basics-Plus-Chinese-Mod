@@ -71,7 +71,7 @@ namespace BBPC.Compat
         private static void NullProjectileToolDescKeyPostfix(ref string __result)
         {
             if (BBPCTemp.is_eng) return;
-            __result = Plugin.Instance.GetTranslationKey("NULL_ProjectileTool_EditorDesc", "Place the projectile exactly where you really need it!");
+            __result = Plugin.Instance.GetTranslationKey("NULL_ProjectileTool_EditorDesc", "Place a projectile spawn point for the boss fight.");
         }
     }
 }

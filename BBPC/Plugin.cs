@@ -51,7 +51,6 @@ namespace BBPC
         public static Plugin Instance { get; private set; } = null!;
         public static Dictionary<string, AudioClip> AllClips { get; private set; } = new Dictionary<string, AudioClip>();
         private Harmony? harmonyInstance;
-        private string[] expectedGameVersions = ["0.14.3", "0.14.4", "0.14.5", "0.14.6", "0.14.7"];
 
         private static readonly string[] menuTextureNames =
         {
@@ -91,8 +90,6 @@ namespace BBPC
             harmonyInstance.PatchAll();
 
             StartCoroutine(ApplyExtensionCompatLater());
-
-            VersionCheck.CheckGameVersion(expectedGameVersions);
 
             RegisterFallbackFont(FontHelper.GetTextMeshProFont());
 
