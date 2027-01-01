@@ -9,7 +9,7 @@ A mod that assistans with bbp chinese language pack! (also add some multi-lang p
 
 ## Credits
 
-- Baymaxawa (most code)
-- DeepSeek & ChatGPT (help with some code)
+- [Baymaxawa](https://github.com/Aruvelut-123) (most code)
+- [DeepSeek](https://www.deepseek.com) & [ChatGPT](https://www.chatgpt.com) (help with some code)
 - [XUnity.AutoTranslator](https://github.com/bbepis/XUnity.AutoTranslator) (reference of some font loading methods)
 - [TWGSRussifier](https://github.com/BaldiTomorrowGames/TWGSRussifier) (this mod's base)
